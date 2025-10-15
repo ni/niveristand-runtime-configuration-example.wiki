@@ -24,7 +24,7 @@ Refer [Custom Device Example](About-Custom-Device-Example) for a reference imple
 4. To switch to a new set of channels for a different test scenario, call the [IRuntimeConfigurationManager](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy#runtime-configuration-manager-interface) API again with a new configuration file.
 
 ## Diagram to Illustrate the Apply Configuration Workflow
-![](Resources/Apply-Runtime-Configuration---Flow.png)
+![](Document Resources/Apply-Runtime-Configuration---Flow.png)
 
 ## Key Considerations
 - **Clear faults before reapplying configuration:** Always clear any faults on runtime configurable channels before reapplying the configuration on the same node. Otherwise, the new configuration may also be faulted.
