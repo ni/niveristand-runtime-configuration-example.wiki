@@ -1,1 +1,1 @@
-Welcome to the Runtime-Configuration-Support-Example wiki!
+[Reconfigure parts of your custom device in a running VeriStand system without the need to undeploy](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy)
