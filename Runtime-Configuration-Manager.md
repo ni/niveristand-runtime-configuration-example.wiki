@@ -35,7 +35,7 @@ The example code demonstrates a use case based on a runtime configuration that c
 
 For API documentation and a .NET example on how to create a runtime configuration file, please refer to [Runtime Configuration File](Runtime-Configuration-File)
 
-The System Definition File and Runtime Configuration Files used in the example can be found in [Assets](Assets/) folder. The instance of [Custom Device Example](Custom-Device-Example) is already inserted and configured in the [RuntimeConfiguationDemo.nivssdf](Assets/RuntimeConfiguationDemo.nivssdf).
+The System Definition File and Runtime Configuration Files used in the example can be found in [Assets](https://github.com/ni/Runtime-Configuration-Support-Example/tree/main/Examples/Assets) folder. The instance of [Custom Device Example](Custom-Device-Example) is already inserted and configured in the [RuntimeConfiguationDemo.nivssdf](https://github.com/ni/Runtime-Configuration-Support-Example/blob/main/Examples/Assets/RuntimeConfiguationDemo.nivssdf).
 
 ```CSharp
 using NationalInstruments.VeriStand;
