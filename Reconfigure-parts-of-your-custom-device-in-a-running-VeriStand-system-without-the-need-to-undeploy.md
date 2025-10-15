@@ -53,13 +53,13 @@ This ActionVI is invoked with a runtime-configurable section that includes newly
 
 To send configuration data to the RT portion of the custom device, it is recommended to use the existing `Send Message to Custom Device` API. Please note that this is a blocking call, so ensure an appropriate timeout is set.
 
-![Send Command](Resources/SendCommand.png)
+![Send Command](Document Resources/SendCommand.png)
 
 # Command Loop
 A command loop that must be implemented in the RT Driver to receive compiled runtime configuration data and execute necessary actions (such as partial or full reconfiguration) to apply the changes.
 This loop is similar to the existing implementation in Asynchronous Custom Devices. A similar approach can be applied to the inline variants of Custom Devices as well.
 
-![command loop](Resources/command-loop.png)
+![command loop](Document Resources/command-loop.png)
 
 The data sent by `ActionVIOnRecompile` is received within the command loop. Ensure that the corresponding case to handle this event is implemented. This section is where you can add logic to partially or fully reinitialize the custom device to accommodate runtime configuration changes. It is recommended to send a response only after the custom device is fully prepared to operate on channels affected by the runtime configuration.
 
