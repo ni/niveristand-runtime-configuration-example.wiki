@@ -4,22 +4,22 @@ The custom device "Runtime Configuration Support Demo" is a inline custom device
 Aside from the newly introduced runtime configuration feature, the core logic of the custom device includes the following components:
 - `Initialize` : Sets up the initial state and allocates data buffers needed to simulate hardware data.
 
-![Intitalize](./Resources/Initialize.png)
+![Intitalize](Resources/Initialize.png)
 
 - `Write Data to HW` : Retrieves values from VeriStand channels and writes them to the driver array.
 
-![Write Data to HW](./Resources/Write%20Data%20to%20HW.png)
+![Write Data to HW](Resources/Write-Data-to-HW.png)
 
 - `Read Data from HW` : Simulates the loopback from outport to inport, gets the data from driver array and writes to Veristand channels.
 
-![Read Data from HW](./Resources/Read%20Data%20from%20HW.png)
+![Read Data from HW](Resources/Read-Data-from-HW.png)
 
 **Note**
 - This demo example accesses all driver array channels at runtime, with no static channel configuration.
 - Each runtime VeriStand channel is mapped to a single value in the driver array using a user-defined property called "SignalID".
 
 ## Configuration/System Explorer
-The following action is defined in the Custom Device XML file to invoke "Add Runtime Configuration Section.vi" which adds [RuntimeConfigurableSection](./Reconfigure%20parts%20of%20your%20custom%20device%20in%20a%20running%20VeriStand%20system%20without%20the%20need%20to%20undeploy.md#runtime-configurable-section) to system definition.
+The following action is defined in the Custom Device XML file to invoke "Add Runtime Configuration Section.vi" which adds [RuntimeConfigurableSection](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy#runtime-configurable-section) to system definition.
 ```xml
 <RunTimeMenu>
     <MenuItem>
@@ -36,16 +36,16 @@ The following action is defined in the Custom Device XML file to invoke "Add Run
     </MenuItem>
 </RunTimeMenu>
 ```
-The "Add Runtime Configuration Section.vi" adds the  [RuntimeConfigurableSection](./Reconfigure%20parts%20of%20your%20custom%20device%20in%20a%20running%20VeriStand%20system%20without%20the%20need%20to%20undeploy.md#runtime-configurable-section) using API `NI VeriStand - Add Custom Device Runtime Configurable Section.vi` and set the default values for section properties.
+The "Add Runtime Configuration Section.vi" adds the  [RuntimeConfigurableSection](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy#runtime-configurable-section) using API `NI VeriStand - Add Custom Device Runtime Configurable Section.vi` and set the default values for section properties.
 
 To configure attributes such as reserved size and faultability of the channels added under this section, the Custom Device leverages the default configuration page provided by NI.
 
-![Default page screenshot](./Resources/Default%20Page%20Screenshot.png)
+![Default page screenshot](Resources/Default-Page-Screenshot.png)
 
 ## ActionVIOnRecompile
 Here, the logic implemented in `ActionVIOnCompile` is reused to compile the configuration, and then pass the resulting CompiledData to the RT Driver.
 
-![ActionVIOnRecompile](./Resources/ActionVIOnRecompile.png)
+![ActionVIOnRecompile](Resources/ActionVIOnRecompile.png)
 
 The existing `NI VeriStand - Send Message to Custom Device` API is used to send the recompiled information as byte array with command "CD.Command.ApplyConfig". Note that this is a blocking call, meaning it waits until a response is received before proceeding.
 
@@ -53,24 +53,24 @@ The existing `NI VeriStand - Send Message to Custom Device` API is used to send 
 ### Initialize
 Launches the [command loop](#command-loop)
 
-![Launch Command Loop](./Resources/Launch%20Command%20Loop.png)
+![Launch Command Loop](Resources/Launch-Command-Loop.png)
 
 ### Command Loop
 Command loop waits for incoming commands from the host (ActionVIOnRecompile), applies the necessary updates, and synchronizes the other loops accordingly.
 
-![command loop](./Resources/command%20loop.png)
+![command loop](Resources/command-loop.png)
 
 ### Handling of applying runtime configuration
 Since this is an inline custom device, once the "Apply Dynamic Configuration" message is received, the **"Compiled Info"** is updated directly within the inline section. In the [command loop](#command-loop), the data is unflattened and then queued into the RT FIFO. Before sending a response, the system waits for 5 seconds to allow the inline portion of the custom device to consume the data and complete its reconfiguration.
 
-![](./Resources/Apply%20Runtime%20Configuration%20-%20RT.png)
+![](Resources/Apply-Runtime-Configuration---RT.png)
 
 The queued data is processed in the **"Write Data to HW"** state, where the **"Compiled Info"** is updated and new values begin to be written to the hardware.
 
-![](./Resources/Write%20Data%20to%20HW%20-%20Updating%20Compiled%20Info.png)
+![](Resources/Write-Data-to-HW---Updating-Compiled-Info.png)
 
 In the subsequent PCL cycle, the response is generated in the **"Read Data from HW"** state. Once the response is queued, the [command loop](#command-loop) proceeds to send it back to the caller of `Send Message to Custom Device` ([ActionVIOnRecompile](#actionvionrecompile)).
 
-![](./Resources/Read%20Data%20from%20HW%20-%20Send%20Response.png)
+![](Resources/Read-Data-from-HW---Send-Response.png)
 
-**Parent topic:** [Reconfigure parts of your custom device in a running VeriStand system without the need to undeploy](./Reconfigure%20parts%20of%20your%20custom%20device%20in%20a%20running%20VeriStand%20system%20without%20the%20need%20to%20undeploy.md)
+**Parent topic:** [Reconfigure parts of your custom device in a running VeriStand system without the need to undeploy](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy)
