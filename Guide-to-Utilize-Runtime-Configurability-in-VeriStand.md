@@ -30,4 +30,4 @@ Refer [Custom Device Example](About-Custom-Device-Example) for a reference imple
 - **Clear faults before reapplying configuration:** Always clear any faults on runtime configurable channels before reapplying the configuration on the same node. Otherwise, the new configuration may also be faulted.
 - **Reapply configuration after host-target disconnection:** If the host disconnects from the target, any runtime configuration applied earlier will be lost. Users must reapply the configuration to continue using channels added at runtime.
 
-**Parent topic:** [Reconfigure parts of your custom device in a running VeriStand system without the need to undeploy](1.-Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy)
+**Parent topic:** [Reconfigure parts of your custom device in a running VeriStand system without the need to undeploy](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy)
