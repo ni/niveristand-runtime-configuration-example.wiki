@@ -6,7 +6,7 @@ In scenarios where a large number of variables need to be accessed temporarily, 
 
 ## Example
 
-In the attached [Custom Device Example](Custom-Device-Example), two new custom string message events are supported: **CD.Command.SetHWValues** and **CD.Command.GetHWValues**. These commands use JSON format for both sending and receiving data.
+In the [Custom Device Example](https://github.com/ni/Runtime-Configuration-Support-Example), two new custom string message events are supported: **CD.Command.SetHWValues** and **CD.Command.GetHWValues**. These commands use JSON format for both sending and receiving data.
 
 ### CD.Command.SetHWValues
 This command carries a map of `SignalID`s and their corresponding values to be set. Upon receiving the message, the double values are deserialized and mapped to their respective `SignalID`s. These values are then pushed into the RT FIFO.
