@@ -11,20 +11,20 @@ In the [Custom Device Example](https://github.com/ni/Runtime-Configuration-Suppo
 ### CD.Command.SetHWValues
 This command carries a map of `SignalID`s and their corresponding values to be set. Upon receiving the message, the double values are deserialized and mapped to their respective `SignalID`s. These values are then pushed into the RT FIFO.
 
-![](Document Resources/CD.Command.SetHWValues.png)
+![](Resources//CD.Command.SetHWValues.png)
 
 The new values are applied to driver array during the **"Write Data to HW"** state of the RT driver.
 
-![](Document Resources/Write-Data-to-HW---Setting-Custom-Values.png)
+![](Resources//Write%20Data%20to%20HW%20-%20Setting%20Custom%20Values.png)
 
 ### CD.Command.GetHWValues
 This command includes a list of `SignalID`s for which current values are requested. Once received, the list is deserialized and pushed into the RT FIFO.
 
-![](Document Resources/CD.Command.GetHWValues.png)
+![](Resources//CD.Command.GetHWValues.png)
 
 The corresponding values are retrieved from the driver array during the **"Read Data from HW"** state of the RT driver.
 
-![](Document Resources/Read-Data-from-HW---Get-Custom-Values.png)
+![](Resources//Read%20Data%20from%20HW%20-%20Get%20Custom%20Values.png)
 
 ### Example
 

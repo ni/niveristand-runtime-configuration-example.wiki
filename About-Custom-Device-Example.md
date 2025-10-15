@@ -4,15 +4,15 @@ The custom device "Runtime Configuration Support Demo" is a inline custom device
 Aside from the newly introduced runtime configuration feature, the core logic of the custom device includes the following components:
 - `Initialize` : Sets up the initial state and allocates data buffers needed to simulate hardware data.
 
-![Intitalize](Document Resources/Initialize.png)
+![Intitalize](Resources/Initialize.png)
 
 - `Write Data to HW` : Retrieves values from VeriStand channels and writes them to the driver array.
 
-![Write Data to HW](Document Resources/Write-Data-to-HW.png)
+![Write Data to HW](Resources/Write%20Data%20to%20HW.png)
 
 - `Read Data from HW` : Simulates the loopback from outport to inport, gets the data from driver array and writes to Veristand channels.
 
-![Read Data from HW](Document Resources/Read-Data-from-HW.png)
+![Read Data from HW](Resources/Read%20Data%20from%20HW.png)
 
 **Note**
 - This demo example accesses all driver array channels at runtime, with no static channel configuration.
@@ -40,12 +40,12 @@ The "Add Runtime Configuration Section.vi" adds the  [RuntimeConfigurableSection
 
 To configure attributes such as reserved size and faultability of the channels added under this section, the Custom Device leverages the default configuration page provided by NI.
 
-![Default page screenshot](Document Resources/Default-Page-Screenshot.png)
+![Default page screenshot](Resources/Default%20Page%20Screenshot.png)
 
 ## ActionVIOnRecompile
 Here, the logic implemented in `ActionVIOnCompile` is reused to compile the configuration, and then pass the resulting CompiledData to the RT Driver.
 
-![ActionVIOnRecompile](Document Resources/ActionVIOnRecompile.png)
+![ActionVIOnRecompile](Resources/ActionVIOnRecompile.png)
 
 The existing `NI VeriStand - Send Message to Custom Device` API is used to send the recompiled information as byte array with command "CD.Command.ApplyConfig". Note that this is a blocking call, meaning it waits until a response is received before proceeding.
 
@@ -53,24 +53,24 @@ The existing `NI VeriStand - Send Message to Custom Device` API is used to send 
 ### Initialize
 Launches the [command loop](#command-loop)
 
-![Launch Command Loop](Document Resources/Launch-Command-Loop.png)
+![Launch Command Loop](Resources/Launch%20Command%20Loop.png)
 
 ### Command Loop
 Command loop waits for incoming commands from the host (ActionVIOnRecompile), applies the necessary updates, and synchronizes the other loops accordingly.
 
-![command loop](Document Resources/command-loop.png)
+![command loop](Resources/command%20loop.png)
 
 ### Handling of applying runtime configuration
 Since this is an inline custom device, once the "Apply Dynamic Configuration" message is received, the **"Compiled Info"** is updated directly within the inline section. In the [command loop](#command-loop), the data is unflattened and then queued into the RT FIFO. Before sending a response, the system waits for 5 seconds to allow the inline portion of the custom device to consume the data and complete its reconfiguration.
 
-![](Document Resources/Apply-Runtime-Configuration---RT.png)
+![](Resources/Apply%20Runtime%20Configuration%20-%20RT.png)
 
 The queued data is processed in the **"Write Data to HW"** state, where the **"Compiled Info"** is updated and new values begin to be written to the hardware.
 
-![](Document Resources/Write-Data-to-HW---Updating-Compiled-Info.png)
+![](Resources/Write%20Data%20to%20HW%20-%20Updating%20Compiled%20Info.png)
 
 In the subsequent PCL cycle, the response is generated in the **"Read Data from HW"** state. Once the response is queued, the [command loop](#command-loop) proceeds to send it back to the caller of `Send Message to Custom Device` ([ActionVIOnRecompile](#actionvionrecompile)).
 
-![](Document Resources/Read-Data-from-HW---Send-Response.png)
+![](Resources/Read%20Data%20from%20HW%20-%20Send%20Response.png)
 
 **Parent topic:** [Reconfigure parts of your custom device in a running VeriStand system without the need to undeploy](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy)
