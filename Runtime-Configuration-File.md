@@ -98,7 +98,7 @@ Saves the `RuntimeConfiguration` to the specified file path.
 
 ## .net Example to create runtime configuration file
 
-The example code generates a runtime configuration file specifically for the attached custom device used in the example. For more details about custom device and how this program's output contributes to its runtime configuration, please refer to the [Custom Device Example](Custom-Device-Example).
+The example code generates a runtime configuration file specifically for the [Runtime Configuration Support Example](https://github.com/ni/Runtime-Configuration-Support-Example).
 
 For API documentation and a .NET example demonstrating how to apply, reapply, or remove a runtime configuration, please refer to [Runtime Configuration Manager](Runtime-Configuration-Manager)
 

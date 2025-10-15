@@ -31,7 +31,7 @@ Removes the configurations from the specified section.
 **Returns:**  Returns an `Error` object. If no error occurs, the Code property of the Error object is 0.
 
 ## C# code walkthrough for applying runtime configuration when system definition is deployed
-The example code demonstrates a use case based on a runtime configuration that corresponds to the attached example. For more information, please refer to the [Custom Device Example](Custom-Device-Example).
+The example code demonstrates a use case based on a runtime configuration that corresponds to the [Runtime Configuration Support Example](https://github.com/ni/Runtime-Configuration-Support-Example).
 
 For API documentation and a .NET example on how to create a runtime configuration file, please refer to [Runtime Configuration File](Runtime-Configuration-File)
 
