@@ -11,20 +11,20 @@ In the [Custom Device Example](https://github.com/ni/Runtime-Configuration-Suppo
 ### CD.Command.SetHWValues
 This command carries a map of `SignalID`s and their corresponding values to be set. Upon receiving the message, the double values are deserialized and mapped to their respective `SignalID`s. These values are then pushed into the RT FIFO.
 
-![](Resources/CD.Command.SetHWValues.png)
+![](Document Resources/CD.Command.SetHWValues.png)
 
 The new values are applied to driver array during the **"Write Data to HW"** state of the RT driver.
 
-![](Resources/Write-Data-to-HW---Setting-Custom-Values.png)
+![](Document Resources/Write-Data-to-HW---Setting-Custom-Values.png)
 
 ### CD.Command.GetHWValues
 This command includes a list of `SignalID`s for which current values are requested. Once received, the list is deserialized and pushed into the RT FIFO.
 
-![](Resources/CD.Command.GetHWValues.png)
+![](Document Resources/CD.Command.GetHWValues.png)
 
 The corresponding values are retrieved from the driver array during the **"Read Data from HW"** state of the RT driver.
 
-![](Resources/Read-Data-from-HW---Get-Custom-Values.png)
+![](Document Resources/Read-Data-from-HW---Get-Custom-Values.png)
 
 ### Example
 
@@ -76,5 +76,5 @@ Console.WriteLine("Response from Get HW Values Command:");
 Console.WriteLine(response);
 ```
 
-# See also
+# Parent Topic
 [Reconfigure parts of your custom device in a running VeriStand system without the need to undeploy](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy)
