@@ -27,7 +27,8 @@ With this feature, users can treat the reserved channels as a configurable subse
 A new section type has been introduced with the GUID **B3719808-4C47-465D-9F57-EB314FFC301A**. This section allows child nodes such as channels and sub-sections stored inside a [Runtime Configuration File](#runtime-configuration-file) to be dynamically added while the system is deployed using [Runtime Configuration Manager](#runtime-configuration-manager-interface) APIs.
 
 ## Section Properties:
-- `Reserved Channel Capacity`: Specifies the number of channels that can be added under this section during system deployment.
+- `Reserved Channel Capacity`: Specifies the number of channels that can be added under this section during system deployment. <br/>
+For multidimensional channels, each element counts as one channel against this limit.
 - `Is Faultable`: Indicates whether the channels within this section support fault injection.
 - `Is Scalable`: Indicates whether the channels within this section support scaling.
 
