@@ -47,7 +47,7 @@ Here, the logic implemented in `ActionVIOnCompile` is reused to compile the conf
 
 ![ActionVIOnRecompile](Resources/ActionVIOnRecompile.png)
 
-The existing `NI VeriStand - Send Message to Custom Device` API is used to send the recompiled information as byte array with command "CD.Command.ApplyConfig". Note that this is a blocking call, meaning it waits until a response is received before proceeding.
+The existing `NI VeriStand - Send Message to Custom Device` API is used to send the recompiled information (Channel and User Properties) as byte array with command "CD.Command.ApplyConfig". Note that this is a blocking call, meaning it waits until a response is received before proceeding.
 
 ## RT Driver
 ### Initialize
@@ -69,7 +69,11 @@ The queued data is processed in the **"Write Data to HW"** state, where the **"C
 
 ![](Resources/Write%20Data%20to%20HW%20-%20Updating%20Compiled%20Info.png)
 
-In the subsequent PCL cycle, the response is generated in the **"Read Data from HW"** state. Once the response is queued, the [command loop](#command-loop) proceeds to send it back to the caller of `Send Message to Custom Device` ([ActionVIOnRecompile](#actionvionrecompile)).
+When a new configuration is applied, the Veristand channels values are updated accordingly to ensure that in the next iteration, Veristand's PCL does not overwrite values associated with the previous configuration.
+
+![](Resources/Apply%20config.png)
+
+In the subsequent PCL cycle, the response is generated in the **"Read Data from HW"** state. The response contains the values of newly configured channels. Once the response is queued, the [command loop](#command-loop) proceeds to send it back to the caller of `Send Message to Custom Device` ([ActionVIOnRecompile](#actionvionrecompile)).
 
 ![](Resources/Read%20Data%20from%20HW%20-%20Send%20Response.png)
 
