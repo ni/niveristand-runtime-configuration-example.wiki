@@ -9,7 +9,6 @@
     - This callback VI will be responsible for compiling the sections or channels added at runtime after system deployment. It should then pass the compiled data to the RT Driver VI.
 2. In the RT Driver VI, implement logic to receive and process the compiled data during runtime. Use a [command loop](Reconfigure-parts-of-your-custom-device-in-a-running-VeriStand-system-without-the-need-to-undeploy#command-loop) to handle incoming information and update subsequent iterations accordingly.
 3. When a new configuration is applied, the Veristand channel values should be updated accordingly to ensure that, in the next iteration, Veristand's PCL does not overwrite the values associated with the previous configuration.
-4. Send the values corresponding to the channels defined in the newly applied configuration as a response to the message sent by ActionVIOnRecompile.
 
 Refer [Custom Device Example](About-Custom-Device-Example) for a reference implementation.
 
