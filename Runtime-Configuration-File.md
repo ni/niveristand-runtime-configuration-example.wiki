@@ -27,6 +27,9 @@ Initializes a new instance of `RuntimeConfiguration` with the specified file pat
 | -------------- | ----------- |
 | `nivsruntimeconfigFile` | Specifies the path to the `RuntimeConfiguration` file. |
 
+## BaseSection : Property of type `CustomDeviceSection`
+Gets the base section where you can add sections and channels as child nodes for runtime configuration.
+
 ## AddChildNodes
 Adds sections and channels to the `RuntimeConfiguration`.
 
